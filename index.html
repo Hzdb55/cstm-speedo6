@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Race Dash</title>
+<style>
+body{margin:0;background:transparent;overflow:hidden;font-family:'Bahnschrift SemiCondensed',Bahnschrift,'Arial Narrow',Arial,sans-serif;font-weight:700;user-select:none}
+#hud{position:fixed;right:45px;bottom:50px;width:760px;height:310px;transform-origin:bottom right;cursor:move;touch-action:none}
+svg{width:100%;height:100%;overflow:visible;fill:#fff;text-anchor:middle}
+.num{font-size:19px;fill:#111}.val{font-size:23px;text-anchor:end}.cap{font-size:10px;fill:#c8c8c8;text-anchor:start;letter-spacing:.5px}
+.digi{font-size:27px;text-anchor:start}.needle{fill:#d3131b;stroke:#5a0508;stroke-width:1}
+.icon{fill:none;stroke:#ffffff35;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon.on{stroke:#35e05a}.icon.high{stroke:#4da3ff}.icon.warn{stroke:#ff3030;animation:blink .8s steps(1) infinite}
+.turn{fill:#ffffff20}.turn.on{fill:#35e05a;animation:blink .8s steps(1) infinite}
+#welcome{font-size:16px;letter-spacing:5px;display:none;fill:#ffd23a}.hello #welcome{display:inline}.hello #lock{display:none}
+.hello .icon{stroke:#ffb020}.hello .turn{fill:#35e05a}.hello #dials{animation:muncul 1.5s ease-in}
+.redline .shell{stroke:#ff2a2a}
+@keyframes muncul{0%,30%{opacity:0}100%{opacity:1}}
+@keyframes blink{50%{opacity:.25}}
+#odometer{font-size:19px}#tlock{font-size:17px}#boot{display:none}.hello #boot{display:inline;animation:tutup 3s forwards}
+.brand{font-size:74px;font-style:italic;fill:#ffd23a}.L2{fill:#e3231f;font-size:58px}.tag{font-size:13px;letter-spacing:8px;fill:#ddd}
+.draw{fill:none;stroke:#ffd23a;stroke-width:3;stroke-dasharray:100}.wave{fill:none;stroke:#e3231f;stroke-width:3;opacity:0;transform-origin:380px 135px}
+.bar,.flash{opacity:0}.flash{pointer-events:none}
+.hello .draw{animation:gambar2 1.1s ease-in-out both}.hello .L1{animation:kiri .5s .5s cubic-bezier(.2,1.6,.4,1) both}
+.hello .L3{animation:kanan .5s .5s cubic-bezier(.2,1.6,.4,1) both}.hello .L2{animation:jatuh .45s .9s ease-in both}
+.hello .wave{animation:ombak .8s 1.35s ease-out}.hello .tag{animation:muncul2 .6s 1.5s both}
+.hello .bar{animation:nyala .1s forwards}.hello .flash{animation:kilat .4s 2.35s}
+@keyframes tutup{0%,82%{opacity:1}100%{opacity:0}}
+@keyframes gambar2{from{stroke-dashoffset:100}}
+@keyframes kiri{from{transform:translateX(-340px);opacity:0}}
+@keyframes kanan{from{transform:translateX(340px);opacity:0}}
+@keyframes jatuh{from{transform:translateY(-190px);opacity:0}}
+@keyframes ombak{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4)}}
+@keyframes muncul2{from{opacity:0;letter-spacing:22px}}
+@keyframes nyala{to{opacity:1}}
+@keyframes kilat{40%{opacity:.65}}
+</style></head><body>
+<div id="hud"><svg viewBox="0 0 760 310">
+<defs><pattern id="karbon" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#141416"/><path d="M0 0h4v4H0zM4 4h4v4H4z" fill="#222327"/></pattern>
+<linearGradient id="logam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f4"/><stop offset=".35" stop-color="#4a4d55"/><stop offset=".65" stop-color="#b9bdc6"/><stop offset="1" stop-color="#2b2d33"/></linearGradient></defs>
+<path class="shell" fill="url(#karbon)" stroke="#3c3d42" stroke-width="4" d="M26 2H734L758 26V284L734 308H26L2 284V26Z"/>
+<rect x="14" y="42" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M22 54h12M22 62h12M22 70h12M22 78h12"/><text class="val" id="fuel" x="102" y="71">--</text><text class="cap" x="41" y="87">FUEL</text><rect x="14" y="102" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M22 114h12M22 122h12M22 130h12M22 138h12"/><text class="val" id="health" x="102" y="131">--</text><text class="cap" x="41" y="147">HEALTH</text><rect x="14" y="162" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M22 174h12M22 182h12M22 190h12M22 198h12"/><text class="val" id="odometer" x="102" y="191">--</text><text class="cap" x="41" y="207">ODO (MI)</text><rect x="14" y="222" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M22 234h12M22 242h12M22 250h12M22 258h12"/><text class="val" id="tlight" x="102" y="251">--</text><text class="cap" x="41" y="267">LIGHTS</text><rect x="650" y="42" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M658 54h12M658 62h12M658 70h12M658 78h12"/><text class="val" id="tengine" x="738" y="71">--</text><text class="cap" x="677" y="87">ENGINE</text><rect x="650" y="102" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M658 114h12M658 122h12M658 130h12M658 138h12"/><text class="val" id="tbelt" x="738" y="131">--</text><text class="cap" x="677" y="147">BELT</text><rect x="650" y="162" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M658 174h12M658 182h12M658 190h12M658 198h12"/><text class="val" id="tlock" x="738" y="191">--</text><text class="cap" x="677" y="207">DOORS</text><rect x="650" y="222" width="96" height="52" rx="4" fill="#0b0b0c" stroke="#55565a"/><path stroke="#e9b92c" stroke-width="3" d="M658 234h12M658 242h12M658 250h12M658 258h12"/><text class="val" id="unit2" x="738" y="251">--</text><text class="cap" x="677" y="267">TOP MPH</text>
+<circle cx="24" cy="22" r="5" fill="url(#logam)"/><path stroke="#111" stroke-width="1.5" d="M21 22h6"/><circle cx="24" cy="290" r="5" fill="url(#logam)"/><path stroke="#111" stroke-width="1.5" d="M21 290h6"/><circle cx="736" cy="22" r="5" fill="url(#logam)"/><path stroke="#111" stroke-width="1.5" d="M733 22h6"/><circle cx="736" cy="290" r="5" fill="url(#logam)"/><path stroke="#111" stroke-width="1.5" d="M733 290h6"/><rect id="led0" x="150" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led1" x="166" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led2" x="182" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led3" x="198" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led4" x="214" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led5" x="230" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led6" x="514" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led7" x="530" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led8" x="546" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led9" x="562" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led10" x="578" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><rect id="led11" x="594" y="12" width="12" height="7" rx="2" fill="#ffffff18"/><path fill="none" stroke="#e9b92c" stroke-width="1.5" d="M14 34H112L126 22M746 34H648L634 22"/>
+<g id="dials"></g>
+<rect x="250" y="168" width="92" height="84" rx="4" fill="#0b0b0cf5" stroke="#ddd"/><text class="digi" id="rpmval" x="259" y="195">0</text><text class="cap" x="259" y="207">RPM</text><text class="digi" id="gas" x="259" y="233">0</text><text class="cap" x="259" y="245">FUEL %</text><rect x="522" y="168" width="92" height="84" rx="4" fill="#0b0b0cf5" stroke="#ddd"/><text class="digi" id="speed" x="531" y="195">0</text><text class="cap" x="531" y="207">MPH</text><text class="digi" id="gear" x="531" y="233">0</text><text class="cap" x="531" y="245">GEAR</text>
+<path class="turn" id="left" d="M62 21l16-12v7h18v10H78v7z"/><path class="turn" id="right" d="M698 21l-16-12v7h-18v10h18v7z"/>
+<g class="icon" id="lock" transform="translate(369 4)"><rect x="3" y="11" width="16" height="12" rx="2"/><path id="shackle" d="M6 11V7a5 5 0 0 1 10 0v4"/></g>
+<text id="welcome" x="382" y="22">SYSTEM READY</text>
+<g class="icon" id="headlights" transform="translate(328 283)"><path d="M10 3c10 0 12 14 0 14z M6 5H0 M6 10H0 M6 15H0"/></g>
+<g class="icon" id="engine" transform="translate(368 283)"><path d="M3 8h4V5h8l3 3h3v10h-9l-3-3H3z M9 2h6 M12 2v3 M0 8v8 M0 12h3 M24 9v8"/></g>
+<g class="icon" id="seatbelts" transform="translate(412 282)"><circle cx="11" cy="3" r="3"/><path d="M4 21v-7q0-5 7-5t7 5v7 M5 11l12 10"/></g>
+<g id="boot"><rect x="6" y="5" width="748" height="302" rx="14" fill="#08080a"/>
+<path class="draw" pathLength="100" d="M290 60H470L520 135L470 210H290L240 135Z"/>
+<circle class="wave" cx="380" cy="135" r="70"/>
+<text class="brand L1" x="315" y="160">M</text><text class="brand L2" x="380" y="160">x</text><text class="brand L3" x="448" y="160">F</text>
+<text class="tag" x="383" y="232">PERFORMANCE DASH</text><rect class="bar" x="215" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:0.90s"/><rect class="bar" x="237" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:0.97s"/><rect class="bar" x="259" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:1.04s"/><rect class="bar" x="281" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:1.11s"/><rect class="bar" x="303" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:1.18s"/><rect class="bar" x="325" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:1.25s"/><rect class="bar" x="347" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:1.32s"/><rect class="bar" x="369" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:1.39s"/><rect class="bar" x="391" y="246" width="16" height="10" rx="2" fill="#35e05a" style="animation-delay:1.46s"/><rect class="bar" x="413" y="246" width="16" height="10" rx="2" fill="#ffd23a" style="animation-delay:1.53s"/><rect class="bar" x="435" y="246" width="16" height="10" rx="2" fill="#ffd23a" style="animation-delay:1.60s"/><rect class="bar" x="457" y="246" width="16" height="10" rx="2" fill="#ffd23a" style="animation-delay:1.67s"/><rect class="bar" x="479" y="246" width="16" height="10" rx="2" fill="#ffd23a" style="animation-delay:1.74s"/><rect class="bar" x="501" y="246" width="16" height="10" rx="2" fill="#ff2a2a" style="animation-delay:1.81s"/><rect class="bar" x="523" y="246" width="16" height="10" rx="2" fill="#ff2a2a" style="animation-delay:1.88s"/>
+<rect class="flash" x="6" y="5" width="748" height="302" rx="14" fill="#fff"/></g>
+</svg></div>
+<script>
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const clamp = (v, a = 0, b = 1) => Math.min(Math.max(Number(v) || 0, a), Math.max(a, b));
+
+/* ---------- dial ---------- */
+const P = (cx, deg, r) => [cx + r * Math.cos(deg * Math.PI / 180), 154 + r * Math.sin(deg * Math.PI / 180)];
+const R0 = 90, RS = 275;
+const arc = (cx, r, from, to, col, w) => `<path fill="none" stroke="${col}" stroke-width="${w}" d="M${P(cx, from, r)} A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${P(cx, to, r)}"/>`;
+function dial(cx, id, max, step, minor, red) {
+    let s = `<circle cx="${cx}" cy="154" r="128" fill="#111" stroke="url(#logam)" stroke-width="6"/><circle cx="${cx}" cy="154" r="120" fill="#f4c23a"/>`;
+    if (red) s += arc(cx, 101, R0 + RS * red, R0 + RS, '#e3231f', 38);
+    s += arc(cx, 76, 0, 359.9, '#111', 2) + arc(cx, 70, 0, 359.9, '#111', 1);
+    const m = max / step * minor;
+    for (let i = 0; i <= m; i++) {
+        const deg = R0 + RS * i / m, big = i % minor === 0;
+        const [a, b] = P(cx, deg, 119), [c, d] = P(cx, deg, big ? 109 : 114);
+        s += `<line stroke="#111" stroke-width="${big ? 3 : 1.2}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+        if (big) { const [x, y] = P(cx, deg, 95); s += `<text class="num" x="${x}" y="${y + 7}">${i / minor * step}</text>`; }
+    }
+    s += `<path fill="none" stroke="#ffffff45" stroke-width="9" stroke-linecap="round" d="M${P(cx, 195, 111)} A111 111 0 0 1 ${P(cx, 285, 111)}"/>`;
+    return s + `<path class="needle" id="${id}needle" d="M${cx} 149L${cx + 108} 153.2V154.8L${cx} 159Z"/><circle cx="${cx}" cy="154" r="40" fill="#141416" stroke="#66686e" stroke-width="2"/><text x="${cx}" y="160" style="font-size:22px;font-style:italic;fill:#ffd23a">MxF</text>`;
+}
+$('dials').innerHTML = dial(245, 'rpm', 8, 1, 5, 7 / 8) + dial(515, 'spd', 240, 20, 4);
+$('unit2').textContent = '0';
+let topMph = 0;
+
+// Indikator pintu: butuh server memanggil setDoorLock(true/false)
+function setDoorLock(state) {
+    const locked = !!Number(state);
+    ic('lock', 'on', locked); ic('lock', 'warn', !locked);
+    $('shackle').setAttribute('d', locked ? 'M6 11V7a5 5 0 0 1 10 0v4' : 'M6 11V7a5 5 0 0 1 10 0');
+    $('tlock').textContent = locked ? 'LOCKED' : 'OPEN';
+}
+
+/* ---------- data ---------- */
+function glide() {
+    let from = 0, to = 0, start = 0, dur = 1;
+    const at = now => from + (to - from) * clamp((now - start) / dur);
+    at.set = v => { const now = performance.now(); from = at(now); dur = clamp(now - start, 60, 300); to = v; start = now; };
+    return at;
+}
+const rpmGlide = glide(), spdGlide = glide();
+let engineOn = false, belt = false, speedMode = 1, rpm = 0, introAt = -1e9;
+const ic = (id, cls, on) => $(id).classList.toggle(cls, !!on);
+function beltLight() {
+    ic('seatbelts', 'on', belt); ic('seatbelts', 'warn', engineOn && !belt);
+    $('tbelt').textContent = belt ? 'ON' : 'OFF'; $('tengine').textContent = engineOn ? 'ON' : 'OFF';
+}
+function setEngine(state) {
+    const was = engineOn; engineOn = !!state;
+    ic('engine', 'on', engineOn);
+    if (engineOn && !was) { welcome(); tings = 0; }
+    beltLight();
+}
+function setSpeed(v) {
+    const mph = (Number(v) || 0) * 2.236936;
+    $('speed').textContent = Math.round(mph); topMph = Math.max(topMph, Math.round(mph)); $('unit2').textContent = topMph; spdGlide.set(clamp(mph / 240));
+}
+function setRPM(v) { rpm = clamp(v); rpmGlide.set(rpm); $('hud').classList.toggle('redline', rpm >= 0.85); }
+function setFuel(v) { v = clamp(v); $('fuel').textContent = $('gas').textContent = Math.round(v * 100); ic('fuel', 'low', v < 0.2); }
+function setHealth(v) { $('health').textContent = Math.round(clamp(v) * 100) + '%'; }
+function setGear(g) { $('gear').textContent = Number(g) === 0 ? 'R' : g; }
+function setHeadlights(s) { $('tlight').textContent = s === 2 ? 'HIGH' : s === 1 ? 'LOW' : 'OFF'; ic('headlights', 'on', s === 1); ic('headlights', 'high', s === 2); }
+function setLeftIndicator(s) { ic('left', 'on', s); }
+function setRightIndicator(s) { ic('right', 'on', s); }
+function setSeatbelts(s) { if (belt !== !!s) tings = 0; belt = !!s; beltLight(); }
+function setSpeedMode() { speedMode = 1; }   // dikunci MPH
+function setOdometer(d) { $('odometer').textContent = (Number(d) || 0).toFixed(1); }
+
+/* ---------- welcome + sapuan jarum ---------- */
+function welcome() {
+    const now = performance.now();
+    if (now - introAt < 5000) return;
+    introAt = now; $('hud').classList.remove('hello'); void $('hud').offsetWidth; $('hud').classList.add('hello');
+    setTimeout(() => $('hud').classList.remove('hello'), 4600);
+}
+function frame(now) {
+    const t = now - introAt;
+    const real = performance.now();
+    let a = rpmGlide(real), b = spdGlide(real);
+    if (t < 2800) a = b = 0;                                        // tulisan Welcome
+    else if (t < 4600) a = b = Math.sin((t - 2800) / 1800 * Math.PI); // 0 -> max -> 0
+    $('rpmneedle').setAttribute('transform', `rotate(${R0 + RS * a} 245 154)`);
+    $('spdneedle').setAttribute('transform', `rotate(${R0 + RS * b} 515 154)`);
+    for (let i = 0; i < 12; i++) {
+        const step = i < 6 ? i : 11 - i;   // menyala dari luar ke tengah
+        $('led' + i).setAttribute('fill', a > 0.45 + step * 0.075 ? (step < 3 ? '#35e05a' : step < 5 ? '#ffd23a' : '#ff2a2a') : '#ffffff18');
+    }
+    $('rpmval').textContent = Math.round(a * 80) * 100;
+    requestAnimationFrame(frame);
+}
+
+/* ---------- bunyi ting seatbelt ---------- */
+let audio, tings = 0, played = 0;
+function ting() {
+    audio = audio || new AudioContext(); audio.resume();
+    const t = audio.currentTime;
+    [[1046, 0.12], [2093, 0.03]].forEach(([freq, vol]) => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol * clamp(q.has('volume') ? q.get('volume') : 1), t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+        o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.85);
+    });
+    played++;
+}
+setInterval(() => {   // maksimal 20 ting (±30 detik) supaya tidak mengganggu
+    if (engineOn && !belt && tings < 20 && performance.now() - introAt > 4600) { tings++; ting(); }
+}, 1400);
+
+/* ---------- geser, resize, posisi ---------- */
+const hud = $('hud');
+const num = (k, d) => q.has(k) && isFinite(+q.get(k)) ? +q.get(k) : d;
+const base = { s: num('size', 0.9), x: num('x', 45), y: num('y', 50) };
+const key = 'race-pos' + location.search;
+let pos = { ...base }, drag = null;
+try { pos = { ...base, ...JSON.parse(localStorage.getItem(key)) }; } catch (e) {}
+function apply() {
+    pos.s = clamp(pos.s, 0.5, 2);
+    pos.x = clamp(pos.x, 0, innerWidth - 760 * pos.s);
+    pos.y = clamp(pos.y, 0, innerHeight - 310 * pos.s);
+    Object.assign(hud.style, { transform: `scale(${pos.s})`, right: pos.x + 'px', bottom: pos.y + 'px' });
+}
+const save = () => { try { localStorage.setItem(key, JSON.stringify(pos)); } catch (e) {} };
+hud.onpointerdown = e => { audio && audio.resume(); drag = { x: e.clientX + pos.x, y: e.clientY + pos.y }; hud.setPointerCapture(e.pointerId); };
+hud.onpointermove = e => { if (drag) { pos.x = drag.x - e.clientX; pos.y = drag.y - e.clientY; apply(); } };
+hud.onpointerup = () => { drag = null; save(); };
+hud.onwheel = e => { pos.s += e.deltaY < 0 ? 0.05 : -0.05; apply(); save(); };
+hud.ondblclick = () => { pos = { ...base }; apply(); save(); };
+onresize = apply;
+apply(); welcome(); requestAnimationFrame(frame);
+
+/* mode cek: tambahkan ?debug=1 di link */
+if (q.has('debug')) {
+    const box = document.body.appendChild(document.createElement('div'));
+    box.id = 'dbg';
+    box.style.cssText = 'position:fixed;left:40%;top:40%;background:#000;color:#3f9;font:16px monospace;padding:8px;white-space:pre';
+    let frames = 0, data = 0;
+    const real = window.setRPM;
+    window.setRPM = v => { data++; real(v); };
+    const sen = { Left: '-', Right: '-' };
+    for (const side in sen) {
+        const fn = window['set' + side + 'Indicator'];
+        window['set' + side + 'Indicator'] = v => { sen[side] = JSON.stringify(v); fn(v); };
+    }
+    (function count() { frames++; requestAnimationFrame(count); })();
+    setInterval(() => {
+        box.textContent = `race\ngambar/detik: ${frames}\ndata RPM/detik: ${data}\nlayar: ${innerWidth}x${innerHeight}\nsen kiri dikirim: ${sen.Left}\nsen kanan dikirim: ${sen.Right}`;
+        frames = data = 0;
+    }, 1000);
+}
+</script></body></html>
